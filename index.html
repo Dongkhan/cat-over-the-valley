@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number Five Over the Valley</title>
+<meta name="description" content="A cat, a red biplane and 26 golden bells. Fly through the valley in your browser.">
+<meta name="theme-color" content="#8fcdf0">
+<meta property="og:title" content="Number Five Over the Valley"><meta property="og:description" content="A cat, a red biplane and 26 golden bells. Fly through the valley in your browser."><meta property="og:image" content="https://cat-over-the-valley.vercel.app/cover.jpg"><meta property="og:url" content="https://cat-over-the-valley.vercel.app"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="modulepreload" href="game.js">
+<style>html,body{margin:0;height:100%;background:#bfe3f2;overflow:hidden;font-family:Segoe UI,Hiragino Sans,system-ui,sans-serif}#view{position:fixed;inset:0;width:100%;height:100%;display:block}#load{position:fixed;inset:0;background:linear-gradient(#8fcdf0,#e6f3ea);display:flex;align-items:center;justify-content:center;transition:opacity .9s;z-index:5}#load i{display:block;width:160px;height:3px;border-radius:2px;background:linear-gradient(90deg,#d8392b var(--p,0%),#ffffffa0 var(--p,0%))}#load.off{opacity:0;transition:none;pointer-events:none}#hud{position:fixed;inset:0;pointer-events:none;color:#fffaf0;text-shadow:0 1px 3px #12304acc,0 2px 14px #12304a99}#hud .tr{position:absolute;right:26px;top:20px;font-size:17px;font-weight:600;letter-spacing:.02em;text-align:right;line-height:1.5;transition:opacity .5s}#hud .mid{position:absolute;left:0;right:0;bottom:7%;text-align:center;transition:opacity .6s}#hud .mid b{display:block;font-size:40px;font-weight:700;letter-spacing:.01em}#hud .mid span{display:block;margin-top:8px;font-size:17px;font-weight:600}#hud .off{opacity:0}#phone{display:none;position:fixed;left:0;right:0;bottom:0;padding:18px 20px 26px;text-align:center;font:600 16px/1.4 system-ui,sans-serif;color:#fff;background:linear-gradient(transparent,#0008);z-index:9}@media (hover:none) and (pointer:coarse){#phone{display:block}}#nogl{display:none;position:fixed;inset:0;z-index:20;place-items:center;text-align:center;font:600 18px/1.5 system-ui,sans-serif;color:#fff;background:#24304f;padding:24px}</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="load"><i></i></div>
+<div id="phone">This one needs a keyboard: open it on a computer.</div>
+<div id="nogl">This game needs WebGL 2.<br>Turn on hardware acceleration in the browser or try another one.</div>
+<script>if(!document.createElement('canvas').getContext('webgl2'))document.getElementById('nogl').style.display='grid'</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
