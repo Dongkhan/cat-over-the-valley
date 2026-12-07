@@ -10,51 +10,103 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="modulepreload" href="game.js">
-<style>html,body{margin:0;height:100%;background:#bfe3f2;overflow:hidden;font-family:Segoe UI,Hiragino Sans,system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none}#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}#load{position:fixed;inset:0;background:linear-gradient(#8fcdf0,#e6f3ea);display:flex;align-items:center;justify-content:center;transition:opacity .9s;z-index:5}#load i{display:block;width:160px;height:3px;border-radius:2px;background:linear-gradient(90deg,#d8392b var(--p,0%),#ffffffa0 var(--p,0%))}#load.off{opacity:0;transition:none;pointer-events:none}#hud{position:fixed;inset:0;pointer-events:none;color:#fffaf0;text-shadow:0 1px 3px #12304acc,0 2px 14px #12304a99}#hud .tr{position:absolute;right:26px;top:20px;font-size:17px;font-weight:600;letter-spacing:.02em;text-align:right;line-height:1.5;transition:opacity .5s}#hud .mid{position:absolute;left:0;right:0;bottom:7%;text-align:center;transition:opacity .6s}#hud .mid b{display:block;font-size:40px;font-weight:700;letter-spacing:.01em}#hud .mid span{display:block;margin-top:8px;font-size:17px;font-weight:600}#hud .off{opacity:0}#phone{display:none;position:fixed;left:0;right:0;bottom:0;padding:18px 20px 26px;text-align:center;font:600 16px/1.4 system-ui,sans-serif;color:#fff;background:linear-gradient(transparent,#0008);z-index:9}#nogl{display:none;position:fixed;inset:0;z-index:20;place-items:center;text-align:center;font:600 18px/1.5 system-ui,sans-serif;color:#fff;background:#24304f;padding:24px}
+<style>
+html,body{margin:0;height:100%;background:#bfe3f2;overflow:hidden;font-family:Segoe UI,Hiragino Sans,system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:fixed;inset:0;background:linear-gradient(#8fcdf0,#e6f3ea);display:flex;align-items:center;justify-content:center;transition:opacity .9s;z-index:20}
+#load i{display:block;width:160px;height:3px;border-radius:2px;background:linear-gradient(90deg,#d8392b var(--p,0%),#ffffffa0 var(--p,0%))}
+#load.off{opacity:0;transition:none;pointer-events:none}
+#hud{position:fixed;inset:0;pointer-events:none;color:#fffaf0;text-shadow:0 1px 3px #12304acc,0 2px 14px #12304a99;z-index:6}
+#hud .tr{position:absolute;right:max(18px,calc(env(safe-area-inset-right) + 16px));top:max(16px,calc(env(safe-area-inset-top) + 12px));font-size:clamp(15px,3vw,18px);font-weight:600;letter-spacing:.02em;text-align:right;line-height:1.4;font-variant-numeric:tabular-nums;transition:opacity .5s}
+#hud .mid{position:absolute;left:6%;right:6%;bottom:7%;text-align:center;transition:opacity .6s}
+#hud .mid b{display:block;font-size:clamp(26px,5.6vw,42px);font-weight:700;letter-spacing:.01em;line-height:1.15}
+#hud .mid span{display:block;margin-top:8px;font-size:clamp(13px,2.6vw,17px);font-weight:600;line-height:1.45}
+#hud .off{opacity:0}
+body.touch #hud .mid{bottom:auto;top:max(11%,calc(env(safe-area-inset-top) + 46px))}
+body.touch.wait-screen #hud .mid span{display:none}
+#phone{display:none}
+#nogl{display:none;position:fixed;inset:0;z-index:30;place-items:center;text-align:center;font:600 18px/1.5 system-ui,sans-serif;color:#fff;background:#24304f;padding:24px}
 
 /* --- mobile / touch controls --- */
 #tc{position:fixed;inset:0;z-index:12;display:none;pointer-events:none;touch-action:none;-webkit-user-select:none;user-select:none}
 body.touch #tc{display:block}
-body.touch #phone{display:none}
-#tc button,#tc .tpad,#tc .tzone{pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent;font-family:inherit;outline:none}
-#tTop{position:absolute;right:max(14px,calc(env(safe-area-inset-right) + 12px));top:max(54px,calc(env(safe-area-inset-top) + 48px));display:flex;gap:8px;pointer-events:none}
-.tmini{padding:9px 13px;border-radius:18px;background:#12304a59;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1.5px solid #ffffff4d;color:#fffaf0;font:700 12px/1 system-ui,sans-serif;letter-spacing:.03em;transition:transform .08s,background .08s}
-.tmini.on{background:#d8392ba8;border-color:#fffaf0;transform:scale(.95)}
-.tzone{position:absolute;width:clamp(64px,16vw,86px);height:clamp(50px,11vh,64px);border-radius:26px;background:#12304a48;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1.5px solid #ffffff44;color:#fffaf0ee;font:700 12px/1 system-ui,sans-serif;letter-spacing:.03em;display:grid;place-items:center;transition:transform .08s,background .08s}
-.tzone.on{background:#d8392b99;border-color:#fffaf0;transform:scale(.95)}
-#tUp{left:max(14px,calc(env(safe-area-inset-left) + 14px));bottom:calc(max(20px,calc(env(safe-area-inset-bottom) + 14px)) + clamp(50px,11vh,64px) + 10px)}
-#tDn{left:max(14px,calc(env(safe-area-inset-left) + 14px));bottom:max(20px,calc(env(safe-area-inset-bottom) + 14px))}
-#tLeft{right:calc(max(14px,calc(env(safe-area-inset-right) + 14px)) + clamp(64px,16vw,86px) + 10px);bottom:max(20px,calc(env(safe-area-inset-bottom) + 14px))}
-#tRight{right:max(14px,calc(env(safe-area-inset-right) + 14px));bottom:max(20px,calc(env(safe-area-inset-bottom) + 14px))}
-#tBoost{position:absolute;left:50%;bottom:max(24px,calc(env(safe-area-inset-bottom) + 18px));transform:translateX(-50%);width:clamp(84px,22vw,108px);height:clamp(84px,22vw,108px);border-radius:50%;background:#12304a52;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:2px solid #fffaf077;color:#fffaf0;font:700 14px/1 system-ui,sans-serif;letter-spacing:.04em;display:grid;place-items:center;box-shadow:0 6px 20px #12304a44;transition:transform .08s,background .08s}
-#tBoost.on{background:#d8392bb8;border-color:#fffaf0;transform:translateX(-50%) scale(.93)}
-#tHint{position:absolute;left:50%;bottom:calc(max(24px,calc(env(safe-area-inset-bottom) + 18px)) + clamp(84px,22vw,108px) + 12px);transform:translateX(-50%);width:min(88vw,360px);text-align:center;font:600 13px/1.45 system-ui,sans-serif;color:#fffaf0dd;text-shadow:0 1px 4px #12304acc;pointer-events:none}
-@media (max-height:440px){
-  #tUp{bottom:calc(max(14px,calc(env(safe-area-inset-bottom) + 10px)) + clamp(44px,9vh,54px) + 8px)}
-  .tzone{height:clamp(44px,9vh,54px)}
-  #tBoost{width:74px;height:74px}
-  #tHint{display:none}
+#tc button,#tc .tstick{pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent;font-family:inherit;outline:none}
+
+/* Top-right utility buttons (below bell counter & clock) */
+#tTop{position:absolute;right:max(14px,calc(env(safe-area-inset-right) + 12px));top:max(72px,calc(env(safe-area-inset-top) + 66px));display:flex;gap:8px;pointer-events:none}
+.tmini{padding:9px 13px;border-radius:18px;background:#12304a66;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1.5px solid #ffffff55;color:#fffaf0;font:700 12px/1 system-ui,sans-serif;letter-spacing:.03em;transition:transform .08s,background .08s}
+.tmini.on{background:#d8392bcc;border-color:#fffaf0;transform:scale(.95)}
+
+/* Center start / fly-again CTA */
+#tStart{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);padding:15px 34px;border-radius:40px;background:#d8392bd9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2px solid #fffaf0cc;color:#fffaf0;font:700 18px/1 system-ui,sans-serif;letter-spacing:.04em;box-shadow:0 8px 28px #12304a66;transition:opacity .2s,transform .1s}
+#tStart.on{background:#b52b1f;transform:translate(-50%,-50%) scale(.95)}
+#tStart.gone{display:none}
+#tHint{position:absolute;left:50%;top:calc(58% + 42px);transform:translateX(-50%);width:min(88vw,360px);text-align:center;font:600 13px/1.45 system-ui,sans-serif;color:#fffaf0ee;text-shadow:0 1px 4px #12304acc;pointer-events:none}
+#tHint.gone{display:none}
+
+/* Left-bottom 8-way flight stick (climb/dive + turn simultaneously) */
+#tStick{position:absolute;left:max(18px,calc(env(safe-area-inset-left) + 16px));bottom:max(22px,calc(env(safe-area-inset-bottom) + 16px));width:clamp(132px,33vw,166px);height:clamp(132px,33vw,166px);border-radius:50%;background:#12304a42;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:2px solid #ffffff4d;box-shadow:0 6px 22px #12304a3d;display:grid;place-items:center}
+#tStick.on{border-color:#fffaf0aa;background:#12304a5c}
+#tStick .sarr{position:absolute;font:700 14px/1 system-ui,sans-serif;color:#fffaf099;pointer-events:none;transition:color .08s,transform .08s}
+#tStick .sarr.on{color:#fffaf0;transform:scale(1.2)}
+#sUp{top:10px;left:50%;transform:translateX(-50%)}
+#sDn{bottom:10px;left:50%;transform:translateX(-50%)}
+#sLt{left:12px;top:50%;transform:translateY(-50%)}
+#sRt{right:12px;top:50%;transform:translateY(-50%)}
+#tKnob{width:54px;height:54px;border-radius:50%;background:#fffaf040;border:2px solid #fffaf0cc;box-shadow:0 4px 12px #12304a55;pointer-events:none;transition:background .08s}
+#tStick.on #tKnob{background:#d8392bcc}
+
+/* Right-bottom BOOST button */
+#tBoost{position:absolute;right:max(20px,calc(env(safe-area-inset-right) + 18px));bottom:max(28px,calc(env(safe-area-inset-bottom) + 22px));width:clamp(88px,22vw,106px);height:clamp(88px,22vw,106px);border-radius:50%;background:#12304a52;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:2px solid #fffaf088;color:#fffaf0;font:700 14px/1 system-ui,sans-serif;letter-spacing:.05em;display:grid;place-items:center;box-shadow:0 6px 22px #12304a44;transition:transform .08s,background .08s}
+#tBoost.on{background:#d8392bcc;border-color:#fffaf0;transform:scale(.93)}
+
+@media (max-height:460px){
+  body.touch #hud .mid{top:max(10px,env(safe-area-inset-top))}
+  #tTop{top:max(58px,calc(env(safe-area-inset-top) + 52px))}
+  #tStart{top:56%;padding:12px 28px;font-size:16px}
+  #tHint{top:calc(56% + 34px);font-size:12px}
+  #tStick{width:122px;height:122px;bottom:max(12px,env(safe-area-inset-bottom))}
+  #tKnob{width:46px;height:46px}
+  #tBoost{width:82px;height:82px;bottom:max(18px,env(safe-area-inset-bottom))}
 }
 </style>
 </head>
 <body>
 <canvas id="view"></canvas>
 <div id="load"><i></i></div>
-<div id="phone">This one needs a keyboard: open it on a computer.</div>
 <div id="nogl">This game needs WebGL 2.<br>Turn on hardware acceleration in the browser or try another one.</div>
-<script>if(!document.createElement('canvas').getContext('webgl2'))document.getElementById('nogl').style.display='grid'</script>
 <div id="tc" aria-label="Touch controls">
   <div id="tTop">
     <button type="button" class="tmini" id="tCam">CAM</button>
     <button type="button" class="tmini" id="tRc">RESTART</button>
   </div>
-  <div id="tHint">LEFT/RIGHT turn · UP/DOWN climb/dive · BOOST boost</div>
-  <div class="tzone" id="tUp">UP ▲</div>
-  <div class="tzone" id="tDn">DOWN ▼</div>
-  <div class="tzone" id="tLeft">◀</div>
-  <div class="tzone" id="tRight">▶</div>
+  <button type="button" id="tStart">FLY ▶</button>
+  <div id="tHint">왼쪽 스틱: 상승/하강/선회 | 오른쪽: BOOST 가속</div>
+  <div class="tstick" id="tStick">
+    <span class="sarr" id="sUp">▲</span>
+    <span class="sarr" id="sDn">▼</span>
+    <span class="sarr" id="sLt">◀</span>
+    <span class="sarr" id="sRt">▶</span>
+    <div id="tKnob"></div>
+  </div>
   <button type="button" id="tBoost">BOOST</button>
 </div>
+<script>
+(function(){
+  var nogl=document.getElementById('nogl');
+  var canvas=document.getElementById('view');
+  if(!document.createElement('canvas').getContext('webgl2')){
+    nogl.style.display='grid';
+    return;
+  }
+  canvas.addEventListener('webglcontextlost',function(e){
+    e.preventDefault();
+    nogl.innerHTML='WebGL context was lost.<br>Tap to reload the game.';
+    nogl.style.display='grid';
+    nogl.onclick=function(){location.reload();};
+  });
+})();
+</script>
 <script type="module" src="game.js"></script>
 <script>
 (function(){
@@ -65,6 +117,16 @@ body.touch #phone{display:none}
     || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   if (!isTouch) return;
   document.body.classList.add('touch');
+
+  function unlockAudio() {
+    try {
+      var g = window.__game;
+      if (g && g.audio) {
+        if (!g.audio.on) g.audio.init();
+        if (g.audio.c && g.audio.c.state === 'suspended') g.audio.c.resume();
+      }
+    } catch (_) {}
+  }
 
   // Reference-counted key state so multi-touch never sticks or drops held keys.
   var keyCounts = Object.create(null);
@@ -88,17 +150,6 @@ body.touch #phone{display:none}
     keyCounts[code] = prev - 1;
     if (prev === 1) dispatchKey(code, 'keyup');
   }
-  function releaseAllKeys() {
-    Object.keys(keyCounts).forEach(function(code) {
-      if (keyCounts[code] > 0) {
-        keyCounts[code] = 0;
-        dispatchKey(code, 'keyup');
-      }
-    });
-    document.querySelectorAll('#tc .on').forEach(function(el) {
-      el.classList.remove('on');
-    });
-  }
   function tapKey(code, el, ms) {
     keyDown(code);
     if (el) el.classList.add('on');
@@ -107,11 +158,88 @@ body.touch #phone{display:none}
       if (el) el.classList.remove('on');
     }, ms || 65);
   }
+
+  // 8-way virtual flight stick (supports diagonal climb+turn seamlessly)
+  var stickEl = document.getElementById('tStick');
+  var knobEl = document.getElementById('tKnob');
+  var sUp = document.getElementById('sUp');
+  var sDn = document.getElementById('sDn');
+  var sLt = document.getElementById('sLt');
+  var sRt = document.getElementById('sRt');
+  var stickPointerId = null;
+  var stickKeys = { KeyW: false, KeyS: false, KeyA: false, KeyD: false };
+
+  function setStickKeys(next) {
+    ['KeyW', 'KeyS', 'KeyA', 'KeyD'].forEach(function(code) {
+      if (next[code] && !stickKeys[code]) {
+        stickKeys[code] = true;
+        keyDown(code);
+      } else if (!next[code] && stickKeys[code]) {
+        stickKeys[code] = false;
+        keyUp(code);
+      }
+    });
+    sUp.classList.toggle('on', stickKeys.KeyW);
+    sDn.classList.toggle('on', stickKeys.KeyS);
+    sLt.classList.toggle('on', stickKeys.KeyA);
+    sRt.classList.toggle('on', stickKeys.KeyD);
+  }
+
+  function updateStick(e) {
+    var rect = stickEl.getBoundingClientRect();
+    var cx = rect.left + rect.width * 0.5;
+    var cy = rect.top + rect.height * 0.5;
+    var maxR = rect.width * 0.34;
+    var dx = e.clientX - cx;
+    var dy = e.clientY - cy;
+    var dist = Math.hypot(dx, dy);
+    if (dist > maxR) {
+      dx = dx * (maxR / dist);
+      dy = dy * (maxR / dist);
+    }
+    knobEl.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+    var dead = rect.width * 0.11;
+    setStickKeys({
+      KeyW: dy < -dead,
+      KeyS: dy > dead,
+      KeyA: dx < -dead,
+      KeyD: dx > dead
+    });
+  }
+
+  function resetStick() {
+    stickPointerId = null;
+    stickEl.classList.remove('on');
+    knobEl.style.transform = 'translate(0px,0px)';
+    setStickKeys({ KeyW: false, KeyS: false, KeyA: false, KeyD: false });
+  }
+
+  stickEl.addEventListener('pointerdown', function(e) {
+    e.preventDefault();
+    unlockAudio();
+    if (stickPointerId !== null) return;
+    stickPointerId = e.pointerId;
+    try { stickEl.setPointerCapture(e.pointerId); } catch (_) {}
+    stickEl.classList.add('on');
+    updateStick(e);
+  });
+  stickEl.addEventListener('pointermove', function(e) {
+    if (e.pointerId !== stickPointerId) return;
+    updateStick(e);
+  });
+  function endStick(e) {
+    if (e.pointerId === stickPointerId) resetStick();
+  }
+  stickEl.addEventListener('pointerup', endStick);
+  stickEl.addEventListener('pointercancel', endStick);
+  stickEl.addEventListener('lostpointercapture', endStick);
+
   function bindHoldButton(el, code) {
     var active = new Set();
     function sync() { el.classList.toggle('on', active.size > 0); }
     el.addEventListener('pointerdown', function(e) {
       e.preventDefault();
+      unlockAudio();
       try { el.setPointerCapture(e.pointerId); } catch (_) {}
       if (!active.has(e.pointerId)) {
         active.add(e.pointerId);
@@ -129,20 +257,77 @@ body.touch #phone{display:none}
     el.addEventListener('pointercancel', end);
     el.addEventListener('lostpointercapture', end);
   }
+
   function bindTapButton(el, code) {
     el.addEventListener('pointerdown', function(e) {
       e.preventDefault();
+      e.stopPropagation();
+      unlockAudio();
       tapKey(code, el, 65);
     });
   }
 
-  bindHoldButton(document.getElementById('tUp'), 'KeyW');
-  bindHoldButton(document.getElementById('tDn'), 'KeyS');
-  bindHoldButton(document.getElementById('tLeft'), 'KeyA');
-  bindHoldButton(document.getElementById('tRight'), 'KeyD');
   bindHoldButton(document.getElementById('tBoost'), 'Space');
   bindTapButton(document.getElementById('tCam'), 'KeyC');
   bindTapButton(document.getElementById('tRc'), 'KeyR');
+
+  // Sync FLY / FLY AGAIN CTA with dynamically created #hud .mid
+  var startBtn = document.getElementById('tStart');
+  var hintEl = document.getElementById('tHint');
+  var isEndScreen = false;
+
+  function syncHudState() {
+    var mid = document.querySelector('#hud .mid');
+    if (!mid) return;
+    var visible = !mid.classList.contains('off');
+    var span = mid.querySelector('span');
+    var text = (span && span.textContent) || '';
+    isEndScreen = /bells in /i.test(text);
+    document.body.classList.toggle('wait-screen', visible && !isEndScreen);
+    startBtn.textContent = isEndScreen ? 'FLY AGAIN ▶' : 'FLY ▶';
+    startBtn.classList.toggle('gone', !visible);
+    hintEl.classList.toggle('gone', !visible || isEndScreen);
+  }
+
+  function attachHudObserver() {
+    var hud = document.getElementById('hud');
+    if (!hud) return false;
+    var obs = new MutationObserver(syncHudState);
+    obs.observe(hud, { attributes: true, subtree: true, childList: true, characterData: true });
+    syncHudState();
+    return true;
+  }
+
+  if (!attachHudObserver()) {
+    var bodyObs = new MutationObserver(function() {
+      if (attachHudObserver()) bodyObs.disconnect();
+    });
+    bodyObs.observe(document.body, { childList: true });
+  }
+
+  startBtn.addEventListener('pointerdown', function(e) {
+    e.preventDefault();
+    unlockAudio();
+    if (isEndScreen) {
+      tapKey('KeyR', startBtn, 65);
+      setTimeout(function() { tapKey('Space', null, 65); }, 110);
+    } else {
+      tapKey('Space', startBtn, 65);
+    }
+  });
+
+  function releaseAllKeys() {
+    resetStick();
+    Object.keys(keyCounts).forEach(function(code) {
+      if (keyCounts[code] > 0) {
+        keyCounts[code] = 0;
+        dispatchKey(code, 'keyup');
+      }
+    });
+    document.querySelectorAll('#tc .on').forEach(function(el) {
+      el.classList.remove('on');
+    });
+  }
 
   window.addEventListener('blur', releaseAllKeys);
   document.addEventListener('visibilitychange', function() {
